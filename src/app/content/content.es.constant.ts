@@ -1,0 +1,206 @@
+import { BookContent } from './content.model';
+
+/** The CV in Spanish. Keep it in step with the other language: same jobs, projects and slugs. */
+export const CONTENT_ES: BookContent = {
+  name: ['Alex Sebastian', 'Mamani Acurio'],
+  title: 'Ingeniero de Software',
+  place: 'Lima, Perú',
+  profile: [
+    'Ingeniero de Software con sólida experiencia en desarrollo de aplicaciones web/móviles FullStack de alto rendimiento.',
+    'Con capacidad demostrada para liderar la optimización de procesos de desarrollo, automatización de pruebas y adopción de herramientas avanzadas de Inteligencia Artificial para maximizar la productividad del equipo.',
+  ],
+  jobs: [
+    {
+      slug: 'big-pebble-design',
+      company: 'Big Pebble Design',
+      role: 'Desarrollador Front End',
+      place: 'USA (Remoto)',
+      dates: 'Setiembre 2025 – Presente',
+      highlights: [
+        {
+          figure: '20%',
+          note: 'pruebas más rápidas',
+          text: 'Optimicé en un 20% la velocidad de ejecución de las pruebas de integración, reduciendo el tiempo de retroalimentación en el ciclo de CI, mediante el desarrollo e implementación de una extensión de navegador a medida.',
+        },
+        {
+          figure: '35%',
+          note: 'más eficiencia',
+          text: 'Aceleré en un 35% la eficiencia operativa diaria del equipo de desarrollo, eliminando fricciones en las consultas de API, mediante la creación de una extensión para Swagger que automatizó la autenticación y los flujos recurrentes.',
+        },
+        {
+          figure: '40%',
+          note: 'más reutilización',
+          text: 'Incrementé en un 40% la reusabilidad de código y la homogeneidad del desarrollo en el ecosistema Angular, estandarizando las mejores prácticas de la organización, mediante la implementación de skills para agentes de código.',
+        },
+        {
+          figure: '99.9%',
+          note: 'disponibilidad',
+          text: 'Aumenté la disponibilidad del sistema al 99.9% y la escalabilidad de los módulos críticos de la plataforma de producción, mejorando la mantenibilidad del software, mediante el diseño e ingeniería de interfaces de usuario robustas y arquitecturas modulares utilizando Angular 19, Firebase y Nx.',
+        },
+      ],
+    },
+    {
+      slug: 'invian',
+      company: 'Invian SAC',
+      role: 'Desarrollador Front End',
+      place: 'Perú (Remoto)',
+      dates: 'Enero 2023 – Setiembre 2025',
+      highlights: [
+        {
+          figure: '30%',
+          note: 'más adopción',
+          text: 'Aumenté en un 30% la adopción de la plataforma y la satisfacción general del usuario, mejorando los indicadores de usabilidad (NPS), mediante el liderazgo del análisis gráfico y técnico para la creación de componentes dinámicos avanzados con Angular 16, Tailwind CSS y Angular Material.',
+        },
+        {
+          figure: '45%',
+          note: 'menos tiempo',
+          text: 'Reduje en un 45% el tiempo de configuración y despliegue de campañas publicitarias en tiempo real, optimizando la gestión operativa, mediante la implementación de formularios dinámicos guiados por metadatos, visualizadores de flujos interactivos y módulos geográficos con mapas integrados.',
+        },
+        {
+          figure: '25%',
+          note: 'más rápido al mercado',
+          text: 'Aceleré en un 25% el tiempo de procesamiento de layouts visuales y la entrega de funciones al mercado (time-to-market), alineando las soluciones técnicas con los objetivos comerciales, mediante la colaboración cercana con el equipo de negocio para asimilar e integrar las lógicas avanzadas de la publicidad DOOH (Digital Out-of-Home).',
+        },
+      ],
+    },
+    {
+      slug: 'lastm-viz-group',
+      company: 'LastM Viz Group',
+      role: 'Desarrollador Full Stack',
+      place: 'Corea del Sur (Remoto)',
+      dates: 'Octubre 2022 – Noviembre 2022',
+      highlights: [
+        {
+          figure: '25%',
+          note: 'más conversiones',
+          text: 'Aumenté la tasa de conversión de prospectos a inversionistas en un 25%, incrementando el volumen de captación de clientes, mediante el diseño, la arquitectura y el despliegue completo de la Landing Page corporativa y el co-desarrollo de los módulos centrales de la aplicación de inversiones.',
+        },
+        {
+          figure: '<200 ms',
+          note: 'de respuesta',
+          text: 'Garanticé un tiempo de respuesta inferior a 200 ms y una disponibilidad del sistema del 99.9% en las operaciones de la plataforma, asegurando la escalabilidad del backend sin servidor, mediante la implementación de una arquitectura con Angular 14, Bootstrap, Firebase Authentication, Firestore y procesamiento asíncrono con Firebase Functions.',
+        },
+        {
+          figure: '20%',
+          note: 'más retención',
+          text: 'Sostuve el procesamiento seguro de transacciones internacionales y mejoré la retención de usuarios en un 20%, proporcionando visibilidad financiera en tiempo real, mediante la integración de la API de PayPal y el desarrollo de paneles reactivos para la visualización de métricas de inversión.',
+        },
+        {
+          figure: '95%',
+          note: 'de cada sprint',
+          text: 'Aseguré la entrega continua de funcionalidades cumpliendo con el 95% de los objetivos por sprint, reduciendo desalineaciones entre requerimientos técnicos y de negocio, mediante la participación en entornos de desarrollo ágil con equipos multidisciplinarios internacionales comunicados estrictamente en inglés.',
+        },
+      ],
+    },
+  ],
+  skills: [
+    {
+      name: 'Frontend',
+      items: [
+        'Angular 19+',
+        'React 18+',
+        'NextJS',
+        'TypeScript',
+        'JavaScript',
+        'HTML5',
+        'Tailwind 4',
+        'CSS',
+        'Bootstrap',
+        'Redux',
+        'NgRx',
+        'Nx Monorepos',
+        'SSR',
+      ],
+    },
+    {
+      name: 'Backend',
+      items: [
+        'Node.js',
+        '.NET',
+        'AWS (S3, Lambda, RDS)',
+        'PostgreSQL',
+        'MongoDB',
+        'Firebase (Functions, Firestore, Auth)',
+        'REST APIs',
+        'GraphQL',
+      ],
+    },
+    { name: 'Testing', items: ['Pruebas unitarias', 'Jasmine', 'Karma', 'Jest', 'Cypress'] },
+    {
+      name: 'Productividad e IA',
+      items: [
+        'Claude Code',
+        'Gemini',
+        'Git',
+        'Jira',
+        'Linear',
+        'GitHub Actions',
+        'GitLab',
+        'ClickUp',
+        'Slack',
+      ],
+    },
+  ],
+  projects: [
+    {
+      slug: 'calculator-game',
+      name: 'Calculator Game',
+      url: 'https://thecalculatorgame.netlify.app/home',
+      text: 'Aplicación web interactiva que mejora tu velocidad en resolución de problemas matemáticos simples.',
+      tools: ['Angular', 'Firebase', 'Stripe'],
+    },
+    {
+      slug: 'monkey-code',
+      name: 'Monkey Code',
+      url: 'https://monkey-code-nine.vercel.app/',
+      text: 'Simulador de pruebas de mecanografía minimalista, enfocado en desarrolladores.',
+      tools: ['React', 'NextJS', 'Clerk', 'AWS'],
+    },
+  ],
+  education: [
+    {
+      title: 'Bachiller en Ingeniería de Software',
+      school: 'Universidad Nacional Mayor de San Marcos (UNMSM)',
+      dates: '2018 – 2023',
+    },
+    {
+      title: 'Inglés Avanzado',
+      school: 'Asociación Cultural Peruano Británica (BRITÁNICO)',
+      dates: '2019 – 2022',
+    },
+    {
+      title: 'Formación Autodidacta Continua',
+      school: 'Udemy y Plataformas Globales de Especialización',
+      dates: '2020 – Presente',
+    },
+  ],
+  labels: {
+    chapter: 'Capítulo',
+    contents: 'Índice',
+    profile: 'Perfil Profesional',
+    skills: 'Habilidades Técnicas',
+    projects: 'Proyectos Destacados',
+    education: 'Educación',
+    contact: 'Contacto',
+    contactFailed: 'No se pudieron cargar los datos de contacto. Inténtalo más tarde.',
+    colophon: 'Colofón',
+    colophonText: [
+      'Compuesto en Alegreya, una tipografía diseñada para la literatura, con notas al margen en Indie Flower.',
+      'Hecho con Angular. Las páginas se pasan solo con CSS.',
+    ],
+    cover: 'Portada',
+    backCover: 'Contraportada',
+    exLibris: 'Ex libris',
+    titlePage: 'Portadilla',
+    hint: 'Pasa las páginas con las flechas del teclado o deslizando.',
+    visit: 'Abrir',
+    next: 'Página siguiente',
+    previous: 'Página anterior',
+    page: 'Página',
+    of: 'de',
+    language: 'Idioma',
+    sound: 'Sonido',
+    restart: 'Leer de nuevo',
+    opens: 'se abre en una pestaña nueva',
+  },
+};

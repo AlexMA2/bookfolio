@@ -1,0 +1,206 @@
+import { BookContent } from './content.model';
+
+/** The CV in English. Keep it in step with the other language: same jobs, projects and slugs. */
+export const CONTENT_EN: BookContent = {
+  name: ['Alex Sebastian', 'Mamani Acurio'],
+  title: 'Software Engineer',
+  place: 'Lima, Peru',
+  profile: [
+    'Software Engineer with solid experience in high-performance FullStack web/mobile application development.',
+    'Proven ability to lead development process optimization, test automation, and the adoption of advanced Artificial Intelligence tools to maximize team productivity.',
+  ],
+  jobs: [
+    {
+      slug: 'big-pebble-design',
+      company: 'Big Pebble Design',
+      role: 'Front End Developer',
+      place: 'USA (Remote)',
+      dates: 'September 2025 – Present',
+      highlights: [
+        {
+          figure: '20%',
+          note: 'faster test runs',
+          text: 'Optimized integration test execution speed by 20%, reducing CI feedback loop time, through the development and implementation of a custom browser extension.',
+        },
+        {
+          figure: '35%',
+          note: 'more efficient days',
+          text: 'Accelerated daily development team operational efficiency by 35%, eliminating friction in API queries, through the creation of a Swagger extension that automated authentication and recurring flows.',
+        },
+        {
+          figure: '40%',
+          note: 'more reuse',
+          text: 'Increased code reusability and development consistency across the Angular ecosystem by 40%, standardizing organizational best practices, through the implementation of skills for coding agents.',
+        },
+        {
+          figure: '99.9%',
+          note: 'availability',
+          text: 'Increased system availability to 99.9% and the scalability of critical production platform modules, improving software maintainability, through the design and engineering of robust user interfaces and modular architectures using Angular 19, Firebase, and Nx.',
+        },
+      ],
+    },
+    {
+      slug: 'invian',
+      company: 'Invian SAC',
+      role: 'Front End Developer',
+      place: 'Peru (Remote)',
+      dates: 'January 2023 – September 2025',
+      highlights: [
+        {
+          figure: '30%',
+          note: 'more adoption',
+          text: 'Increased platform adoption and overall user satisfaction by 30%, improving usability indicators (NPS), by leading graphical and technical analysis for the creation of advanced dynamic components with Angular 16, Tailwind CSS, and Angular Material.',
+        },
+        {
+          figure: '45%',
+          note: 'less setup time',
+          text: 'Reduced advertising campaign setup and real-time deployment time by 45%, optimizing operational management, through the implementation of metadata-driven dynamic forms, interactive flow visualizers, and geographic modules with integrated maps.',
+        },
+        {
+          figure: '25%',
+          note: 'faster to market',
+          text: 'Accelerated visual layout processing time and time-to-market by 25%, aligning technical solutions with business goals, by closely collaborating with the business team to assimilate and integrate advanced DOOH (Digital Out-of-Home) advertising logic.',
+        },
+      ],
+    },
+    {
+      slug: 'lastm-viz-group',
+      company: 'LastM Viz Group',
+      role: 'Full Stack Developer',
+      place: 'South Korea (Remote)',
+      dates: 'October 2022 – November 2022',
+      highlights: [
+        {
+          figure: '25%',
+          note: 'more conversions',
+          text: "Increased prospect-to-investor conversion rate by 25%, boosting client acquisition volume, through the design, architecture, and full deployment of the corporate Landing Page and co-development of the investment application's core modules.",
+        },
+        {
+          figure: '<200 ms',
+          note: 'response time',
+          text: 'Ensured response times under 200ms and 99.9% system availability across platform operations, ensuring serverless backend scalability, through the implementation of an architecture with Angular 14, Bootstrap, Firebase Authentication, Firestore, and asynchronous processing with Firebase Functions.',
+        },
+        {
+          figure: '20%',
+          note: 'better retention',
+          text: 'Sustained secure processing of international transactions and improved user retention by 20%, providing real-time financial visibility, through the integration of the PayPal API and the development of reactive dashboards for investment metrics visualization.',
+        },
+        {
+          figure: '95%',
+          note: 'of sprint goals',
+          text: 'Ensured continuous feature delivery meeting 95% of sprint goals, reducing misalignment between technical and business requirements, by participating in agile development environments with international multidisciplinary teams communicating strictly in English.',
+        },
+      ],
+    },
+  ],
+  skills: [
+    {
+      name: 'Frontend',
+      items: [
+        'Angular 19+',
+        'React 18+',
+        'NextJS',
+        'TypeScript',
+        'JavaScript',
+        'HTML5',
+        'Tailwind 4',
+        'CSS',
+        'Bootstrap',
+        'Redux',
+        'NgRx',
+        'Nx Monorepos',
+        'SSR',
+      ],
+    },
+    {
+      name: 'Backend',
+      items: [
+        'Node.js',
+        '.NET',
+        'AWS (S3, Lambda, RDS)',
+        'PostgreSQL',
+        'MongoDB',
+        'Firebase (Functions, Firestore, Auth)',
+        'REST APIs',
+        'GraphQL',
+      ],
+    },
+    { name: 'Testing', items: ['Unit Testing', 'Jasmine', 'Karma', 'Jest', 'Cypress'] },
+    {
+      name: 'Productivity & AI',
+      items: [
+        'Claude Code',
+        'Gemini',
+        'Git',
+        'Jira',
+        'Linear',
+        'GitHub Actions',
+        'GitLab',
+        'ClickUp',
+        'Slack',
+      ],
+    },
+  ],
+  projects: [
+    {
+      slug: 'calculator-game',
+      name: 'Calculator Game',
+      url: 'https://thecalculatorgame.netlify.app/home',
+      text: 'Interactive web application that improves your speed in solving simple math problems.',
+      tools: ['Angular', 'Firebase', 'Stripe'],
+    },
+    {
+      slug: 'monkey-code',
+      name: 'Monkey Code',
+      url: 'https://monkey-code-nine.vercel.app/',
+      text: 'Minimalist typing test simulator focused on developers.',
+      tools: ['React', 'NextJS', 'Clerk', 'AWS'],
+    },
+  ],
+  education: [
+    {
+      title: "Bachelor's Degree in Software Engineering",
+      school: 'Universidad Nacional Mayor de San Marcos (UNMSM)',
+      dates: '2018 – 2023',
+    },
+    {
+      title: 'Advanced English',
+      school: 'Peruvian British Cultural Association (BRITÁNICO)',
+      dates: '2019 – 2022',
+    },
+    {
+      title: 'Continuous Self-Taught Training',
+      school: 'Udemy and Global Specialization Platforms',
+      dates: '2020 – Present',
+    },
+  ],
+  labels: {
+    chapter: 'Chapter',
+    contents: 'Contents',
+    profile: 'Professional Profile',
+    skills: 'Technical Skills',
+    projects: 'Featured Projects',
+    education: 'Education',
+    contact: 'Contact',
+    contactFailed: 'The contact details could not be loaded. Please try again later.',
+    colophon: 'Colophon',
+    colophonText: [
+      'Set in Alegreya, a typeface designed for literature, with margin notes in Indie Flower.',
+      'Built with Angular. The pages turn with CSS alone.',
+    ],
+    cover: 'Cover',
+    backCover: 'Back cover',
+    exLibris: 'Ex libris',
+    titlePage: 'Title page',
+    hint: 'Turn the pages with the arrow keys, or by swiping.',
+    visit: 'Open',
+    next: 'Next page',
+    previous: 'Previous page',
+    page: 'Page',
+    of: 'of',
+    language: 'Language',
+    sound: 'Sound',
+    restart: 'Read it again',
+    opens: 'opens in a new tab',
+  },
+};
