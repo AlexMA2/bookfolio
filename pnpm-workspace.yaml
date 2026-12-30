@@ -1,0 +1,7 @@
+# pnpm refuses to install in CI until every dependency with an install script is listed.
+# None is needed: these packages ship prebuilt binaries.
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false
