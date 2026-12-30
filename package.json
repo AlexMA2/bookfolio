@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "contact": "node scripts/encrypt-contact.mjs"
   },
   "prettier": {
     "printWidth": 100,

@@ -42,3 +42,10 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Plain contact details and the key that encrypts them; only the encrypted copy is committed
+/contact.json
+/.env
+
+# Netlify CLI
+/.netlify
