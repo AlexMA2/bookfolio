@@ -1,0 +1,11 @@
+@for (option of langs; track option) {
+  <button
+    appControlButton
+    [attr.lang]="option"
+    [attr.aria-pressed]="lang() === option"
+    [attr.aria-label]="option === 'es' ? 'Español' : 'English'"
+    (click)="langChange.emit(option)"
+  >
+    {{ option.toUpperCase() }}
+  </button>
+}

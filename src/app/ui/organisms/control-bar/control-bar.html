@@ -1,0 +1,27 @@
+<div
+  appLanguageSwitch
+  [lang]="lang()"
+  [label]="labels().language"
+  (langChange)="langChange.emit($event)"
+></div>
+
+<div
+  appPageTurner
+  [heading]="heading()"
+  [position]="position()"
+  [atStart]="atStart()"
+  [atEnd]="atEnd()"
+  [previousLabel]="labels().previous"
+  [nextLabel]="labels().next"
+  (previous)="previous.emit()"
+  (next)="next.emit()"
+></div>
+
+<div
+  appBookTools
+  [soundOn]="soundOn()"
+  [soundLabel]="labels().sound"
+  [contentsLabel]="labels().contents"
+  (soundToggle)="soundToggle.emit()"
+  (contentsOpen)="contentsOpen.emit()"
+></div>

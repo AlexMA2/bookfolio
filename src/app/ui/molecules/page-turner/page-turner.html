@@ -1,0 +1,22 @@
+<button
+  appControlButton
+  class="arrow"
+  [disabled]="atStart()"
+  [attr.aria-label]="previousLabel()"
+  (click)="previous.emit()"
+>
+  <svg appIcon="previous"></svg>
+</button>
+<p class="position" aria-live="polite">
+  <strong>{{ heading() }}</strong>
+  <span>{{ position() }}</span>
+</p>
+<button
+  appControlButton
+  class="arrow"
+  [disabled]="atEnd()"
+  [attr.aria-label]="nextLabel()"
+  (click)="next.emit()"
+>
+  <svg appIcon="next"></svg>
+</button>

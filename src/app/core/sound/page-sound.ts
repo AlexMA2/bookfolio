@@ -3,7 +3,7 @@ import { SheetSound } from '../book/book.model';
 
 const SOUND_KEY = 'bookfolio-sound';
 const VOLUME = 0.5;
-/** Seconds from lifting a sheet to its landing, matched to --turn in book.scss. */
+/** Seconds from lifting a sheet to its landing, matched to --turn in reader-template.scss. */
 const LANDING = 0.68;
 
 /** The rustle of turning pages, synthesised from noise so there is no audio file to load. */

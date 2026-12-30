@@ -1,0 +1,34 @@
+:host {
+  --turn: 900ms;
+  // Symmetric, so a sheet stands exactly edge-on at half time (see .leaf in book.scss).
+  --ease: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --page-w: 32em;
+  --page-h: min(41em, 100dvh - 7rem);
+  --em: max(13px, min((100vw - 4rem) / 66, (100dvh - 7.5rem) / 42, 21px));
+
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+:host(.single) {
+  --page-w: 24em;
+  --page-h: min(44em, 100dvh - 6.5rem);
+  --em: max(13px, min((100vw - 1.5rem) / 24.6, (100dvh - 7rem) / 45, 21px));
+}
+
+.desk {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  // Keep vertical scrolling and pinch zoom; horizontal drags turn the page.
+  touch-action: pan-y pinch-zoom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --turn: 0ms;
+  }
+}

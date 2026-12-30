@@ -1,0 +1,10 @@
+<main
+  class="desk"
+  (pointerdown)="onPointerDown($event)"
+  (pointerup)="onPointerUp($event)"
+  (pointercancel)="cancelSwipe()"
+>
+  <ng-content select="[appBook]" />
+</main>
+
+<ng-content select="[appControlBar]" />

@@ -1,116 +1,32 @@
-<main
-  class="desk"
-  (pointerdown)="onPointerDown($event)"
-  (pointerup)="onPointerUp($event)"
-  (pointercancel)="cancelSwipe()"
->
+@for (leaf of leaves(); track leaf.index; let first = $first, last = $last) {
   <div
-    class="book"
-    [class.focus-left]="book.focus() === 'left'"
-    [class.focus-right]="book.focus() === 'right'"
-    [style.--turned]="book.turned()"
-    [style.--leaves]="book.leaves().length"
+    class="leaf"
+    [class.board]="first || last"
+    [class.turned]="leaf.index < turned()"
+    [style.--index]="leaf.index"
+    [style.--delay.ms]="delays()[leaf.index]"
   >
-    @for (leaf of book.leaves(); track leaf.index; let first = $first, last = $last) {
-      <div
-        class="leaf"
-        [class.board]="first || last"
-        [class.turned]="leaf.index < book.turned()"
-        [style.--index]="leaf.index"
-        [style.--delay.ms]="book.delay(leaf.index)"
-      >
-        <app-page
-          class="face front"
-          [page]="leaf.front"
-          [number]="leaf.index * 2 + 1"
-          [content]="book.content()"
-          [contact]="book.contact()"
-          [contactFailed]="book.contactFailed()"
-          [toc]="book.toc()"
-          [attr.inert]="book.visible().includes(leaf.index * 2) ? null : ''"
-          (goTo)="book.goTo($event)"
-        />
-        <app-page
-          class="face back"
-          [page]="leaf.back"
-          [number]="leaf.index * 2 + 2"
-          [content]="book.content()"
-          [contact]="book.contact()"
-          [contactFailed]="book.contactFailed()"
-          [toc]="book.toc()"
-          [attr.inert]="book.visible().includes(leaf.index * 2 + 1) ? null : ''"
-          (goTo)="book.goTo($event)"
-        />
-      </div>
-    }
+    <app-book-page
+      class="face front"
+      [page]="leaf.front"
+      [number]="leaf.index * 2 + 1"
+      [content]="content()"
+      [contact]="contact()"
+      [contactFailed]="contactFailed()"
+      [toc]="toc()"
+      [attr.inert]="visible().includes(leaf.index * 2) ? null : ''"
+      (goTo)="goTo.emit($event)"
+    />
+    <app-book-page
+      class="face back"
+      [page]="leaf.back"
+      [number]="leaf.index * 2 + 2"
+      [content]="content()"
+      [contact]="contact()"
+      [contactFailed]="contactFailed()"
+      [toc]="toc()"
+      [attr.inert]="visible().includes(leaf.index * 2 + 1) ? null : ''"
+      (goTo)="goTo.emit($event)"
+    />
   </div>
-</main>
-
-<nav class="controls">
-  <div class="langs" role="group" [attr.aria-label]="labels().language">
-    @for (lang of langs; track lang) {
-      <button
-        type="button"
-        [attr.lang]="lang"
-        [attr.aria-pressed]="book.lang() === lang"
-        [attr.aria-label]="lang === 'es' ? 'Español' : 'English'"
-        (click)="book.setLang(lang)"
-      >
-        {{ lang.toUpperCase() }}
-      </button>
-    }
-  </div>
-
-  <div class="turner">
-    <button
-      type="button"
-      class="arrow"
-      [disabled]="book.atStart()"
-      [attr.aria-label]="labels().previous"
-      (click)="book.previous()"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7" /></svg>
-    </button>
-    <p class="position" aria-live="polite">
-      <strong>{{ heading() }}</strong>
-      <span>{{ position() }}</span>
-    </p>
-    <button
-      type="button"
-      class="arrow"
-      [disabled]="book.atEnd()"
-      [attr.aria-label]="labels().next"
-      (click)="book.next()"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" /></svg>
-    </button>
-  </div>
-
-  <div class="tools">
-    <button
-      type="button"
-      class="tool"
-      [attr.aria-label]="labels().sound"
-      [attr.aria-pressed]="sound.enabled()"
-      (click)="sound.toggle()"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
-        @if (sound.enabled()) {
-          <path d="M15.5 9a4 4 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11" />
-        } @else {
-          <path d="m16 9.5 5 5m0-5-5 5" />
-        }
-      </svg>
-    </button>
-    <button
-      type="button"
-      class="tool to-contents"
-      [attr.aria-label]="labels().contents"
-      (click)="book.goTo(3)"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></svg>
-      <span>{{ labels().contents }}</span>
-    </button>
-  </div>
-</nav>
+}

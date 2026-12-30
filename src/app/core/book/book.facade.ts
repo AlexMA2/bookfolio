@@ -70,6 +70,10 @@ export class BookFacade {
   readonly contact = computed(() => this.contacts()?.[this.lang()] ?? []);
   readonly atStart = computed(() => this.visible()[0] === 0);
   readonly atEnd = computed(() => this.visible().at(-1) === this.pages().length - 1);
+  /** How long each sheet waits before turning, in ms. */
+  readonly delays = computed(() =>
+    this.leaves().map((leaf) => leafDelay(leaf.index, this.turn())),
+  );
   /** The table of contents: the pages that have an entry, and where they are. */
   readonly toc = computed(() =>
     this.pages().flatMap(({ toc, slug }, page) => (toc ? [{ label: toc, slug, page }] : [])),
@@ -133,11 +137,6 @@ export class BookFacade {
     this._page.set(page);
     this.window.history.replaceState(null, '', `/#${this.pages()[page].slug}`);
     this.sound.play(turnSounds(turn, this.leaves().length));
-  }
-
-  /** How long a sheet waits before turning, in ms. */
-  delay(leaf: number): number {
-    return leafDelay(leaf, this.turn());
   }
 
   /** Changes the language and remembers it. */

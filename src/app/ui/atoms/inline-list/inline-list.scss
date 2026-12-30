@@ -1,0 +1,13 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.4em;
+  font-size: 1.15em;
+  line-height: 1.6;
+}
+li:not(:last-child)::after {
+  content: '·';
+  margin: 0 0.45em;
+  color: var(--burgundy);
+  font-weight: 800;
+}

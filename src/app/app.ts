@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { Book } from './book/book';
+import { ReaderPage } from './ui/pages/reader/reader';
 
-/** Root of the application: nothing but the book. */
+/** Root of the application: nothing but the reader. */
 @Component({
   selector: 'app-root',
-  imports: [Book],
-  template: '<app-book />',
+  imports: [ReaderPage],
+  template: '<app-reader-page />',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {}

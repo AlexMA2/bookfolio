@@ -1,0 +1,31 @@
+<app-reader-template [single]="book.single()" (swiped)="onSwipe($event)">
+  <div
+    appBook
+    [leaves]="book.leaves()"
+    [turned]="book.turned()"
+    [focus]="book.focus()"
+    [visible]="book.visible()"
+    [delays]="book.delays()"
+    [content]="book.content()"
+    [contact]="book.contact()"
+    [contactFailed]="book.contactFailed()"
+    [toc]="book.toc()"
+    (goTo)="book.goTo($event)"
+  ></div>
+
+  <nav
+    appControlBar
+    [labels]="labels()"
+    [lang]="book.lang()"
+    [heading]="heading()"
+    [position]="position()"
+    [atStart]="book.atStart()"
+    [atEnd]="book.atEnd()"
+    [soundOn]="sound.enabled()"
+    (langChange)="book.setLang($event)"
+    (previous)="book.previous()"
+    (next)="book.next()"
+    (soundToggle)="sound.toggle()"
+    (contentsOpen)="openContents()"
+  ></nav>
+</app-reader-template>

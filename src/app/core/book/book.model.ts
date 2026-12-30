@@ -9,7 +9,7 @@ interface PageBase {
   toc?: string;
 }
 
-/** A page of the book. `kind` picks its template in page.html. */
+/** A page of the book. `kind` picks its template in book-page.html. */
 export type Page = PageBase &
   (
     | { kind: 'cover' }
@@ -25,6 +25,13 @@ export type Page = PageBase &
     | { kind: 'colophon' }
     | { kind: 'back-cover' }
   );
+
+/** A line of the table of contents, and the page it leads to, counting from 0. */
+export interface TocEntry {
+  label: string;
+  slug: string;
+  page: number;
+}
 
 /** One sheet of the book: two consecutive pages, printed back to back. */
 export interface Leaf {

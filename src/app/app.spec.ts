@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
-import { BookFacade } from './book/book.facade';
+import { BookFacade } from './core/book/book.facade';
 
 const CONTACT = [{ label: 'Email', text: 'a@example.com', url: 'mailto:a@example.com' }];
 
@@ -28,7 +28,7 @@ describe('App', () => {
   it('starts closed, with only the cover reachable', async () => {
     const { host, facade } = await render();
     expect(facade.visible()).toEqual([0]);
-    expect(host.querySelectorAll('app-page:not([inert])').length).toBe(1);
+    expect(host.querySelectorAll('app-book-page:not([inert])').length).toBe(1);
   });
 
   it('turns with the arrow keys and records the page in the URL', async () => {

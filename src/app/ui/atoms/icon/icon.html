@@ -1,0 +1,19 @@
+@switch (name()) {
+  @case ('previous') {
+    <svg:path d="M20 12H5m6-7-7 7 7 7" />
+  }
+  @case ('next') {
+    <svg:path d="M4 12h15m-6-7 7 7-7 7" />
+  }
+  @case ('contents') {
+    <svg:path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
+  }
+  @default {
+    <svg:path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
+    @if (name() === 'sound-on') {
+      <svg:path d="M15.5 9a4 4 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11" />
+    } @else {
+      <svg:path d="m16 9.5 5 5m0-5-5 5" />
+    }
+  }
+}

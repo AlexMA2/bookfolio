@@ -1,0 +1,18 @@
+<button
+  appControlButton
+  class="tool"
+  [attr.aria-label]="soundLabel()"
+  [attr.aria-pressed]="soundOn()"
+  (click)="soundToggle.emit()"
+>
+  <svg [appIcon]="soundOn() ? 'sound-on' : 'sound-off'"></svg>
+</button>
+<button
+  appControlButton
+  class="tool to-contents"
+  [attr.aria-label]="contentsLabel()"
+  (click)="contentsOpen.emit()"
+>
+  <svg appIcon="contents"></svg>
+  <span>{{ contentsLabel() }}</span>
+</button>

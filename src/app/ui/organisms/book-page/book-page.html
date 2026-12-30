@@ -81,11 +81,7 @@
       @for (group of p.groups; track group.name) {
         <section class="group">
           <h3>{{ group.name }}</h3>
-          <ul class="inline">
-            @for (item of group.items; track item) {
-              <li>{{ item }}</li>
-            }
-          </ul>
+          <ul class="inline" [appInlineList]="group.items"></ul>
         </section>
       }
     }
@@ -96,11 +92,7 @@
       <article class="project">
         <h3>{{ p.project.name }}</h3>
         <p>{{ p.project.text }}</p>
-        <ul class="inline">
-          @for (tool of p.project.tools; track tool) {
-            <li>{{ tool }}</li>
-          }
-        </ul>
+        <ul class="inline" [appInlineList]="p.project.tools"></ul>
         <a class="visit" [href]="p.project.url" target="_blank" rel="noopener">
           {{ c.labels.visit }} {{ p.project.name
           }}<span class="sr-only"> ({{ c.labels.opens }})</span>

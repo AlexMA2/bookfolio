@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  justify-self: end;
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.to-contents {
+  padding-inline: 0.75rem;
+}
+
+:host-context(.single) {
+  .tool {
+    min-width: 2.25rem;
+  }
+  .to-contents {
+    padding: 0;
+
+    span {
+      display: none;
+    }
+  }
+}
