@@ -9,6 +9,7 @@ describe('App', () => {
     // jsdom has no matchMedia; report a wide screen.
     window.matchMedia = () =>
       ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }) as never;
+    vi.restoreAllMocks();
     localStorage.clear();
     window.fetch = vi.fn(async () => Response.json({ en: CONTACT, es: CONTACT }));
     history.replaceState(null, '', '/');
@@ -37,18 +38,25 @@ describe('App', () => {
     await press('ArrowRight');
     expect(facade.visible()).toEqual([3, 4]);
     expect(host.querySelectorAll('.leaf.turned').length).toBe(2);
-    expect(location.hash).toBe('#contents');
+    expect(location.pathname).toBe('/en/contents');
   });
 
   it('opens at the page named in the URL', async () => {
-    history.replaceState(null, '', '#invian');
+    history.replaceState(null, '', '/es/invian');
     const { facade } = await render();
+    expect(facade.lang()).toBe('es');
     expect(facade.pages()[facade.page()].slug).toBe('invian');
+  });
+
+  it('puts the system language in a bare address', async () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-PE');
+    await render();
+    expect(location.pathname).toBe('/es');
   });
 
   it('jumps from the table of contents', async () => {
     const { fixture, host, facade } = await render();
-    host.querySelector<HTMLAnchorElement>('a[href="#contact"]')!.click();
+    host.querySelector<HTMLAnchorElement>('a[href="/en/contact"]')!.click();
     await fixture.whenStable();
     expect(facade.pages()[facade.page()].slug).toBe('contact');
   });
@@ -76,12 +84,12 @@ describe('App', () => {
   });
 
   it('opens in the language of the link, then follows the reader', async () => {
-    history.replaceState(null, '', '/en#invian');
+    history.replaceState(null, '', '/en/invian');
     const { facade } = await render();
     expect(facade.lang()).toBe('en');
     expect(facade.pages()[facade.page()].slug).toBe('invian');
     facade.setLang('es');
-    expect(location.pathname + location.hash).toBe('/#invian');
+    expect(location.pathname).toBe('/es/invian');
   });
 
   it('remembers that the sound is off', async () => {

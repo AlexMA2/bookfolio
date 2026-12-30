@@ -35,9 +35,9 @@
     @case ('contents') {
       <h2>{{ c.labels.contents }}</h2>
       <ol class="toc">
-        @for (entry of toc(); track entry.slug) {
+        @for (entry of toc(); track entry.url) {
           <li>
-            <a [href]="'#' + entry.slug" (click)="$event.preventDefault(); goTo.emit(entry.page)">
+            <a [href]="entry.url" (click)="$event.preventDefault(); goTo.emit(entry.page)">
               <span>{{ entry.label }}</span>
               <span class="leader"></span>
               <span class="num">{{ entry.page + 1 }}</span>

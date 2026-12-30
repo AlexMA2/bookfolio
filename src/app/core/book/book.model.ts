@@ -2,7 +2,7 @@ import { Highlight, Job, Project, SkillGroup } from '../content/content.model';
 
 /** What every page has, whatever its kind. */
 interface PageBase {
-  /** Stable across languages; used as the URL fragment. */
+  /** Stable across languages; used in the page's address. */
   slug: string;
   title: string;
   /** Listed in the table of contents. */
@@ -29,7 +29,7 @@ export type Page = PageBase &
 /** A line of the table of contents, and the page it leads to, counting from 0. */
 export interface TocEntry {
   label: string;
-  slug: string;
+  url: string;
   page: number;
 }
 

@@ -7,7 +7,7 @@ Alex Sebastian Mamani Acurio's CV as a book you can page through, in Spanish and
 - **Change the page order:** `buildPages()` in `src/app/core/book/book.helper.ts`. Odd positions are left-hand pages, and the total must be even.
 - **Change how pages look:** `src/app/ui/organisms/book-page/`. The page turn is in `src/app/ui/organisms/book/`, the controls in `src/app/ui/organisms/control-bar/`.
 
-Turn pages with the arrow keys, the buttons or a swipe. Every page has its own link, such as `/#invian` or `/#contact`.
+Turn pages with the arrow keys, the buttons or a swipe. Every page has its own link, such as `/en/invian` or `/es/contact`.
 
 ## Where things are
 
@@ -61,4 +61,4 @@ ng test
 
 Set `CONTACT_KEY` in the site's environment variables, with the value from `.env`. A Netlify function uses it to serve the contact details, so they need a deploy from the repository or the Netlify CLI: a folder dropped onto Netlify, or `ng serve`, shows a message instead. Use `netlify dev` to see them locally.
 
-`/en` and `/es` open the book in that language.
+`/en` and `/es` open the book in that language. A bare address uses the reader's last choice, or else Spanish on a Spanish system and English on any other.

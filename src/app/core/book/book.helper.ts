@@ -123,10 +123,16 @@ export function turnSounds(turn: Turn, leafCount: number): SheetSound[] {
   return sounds;
 }
 
-/** Links such as /en, printed in the PDF version of the CV, choose the language. */
-export function langFromPath(path: string): Lang | null {
-  const match = /^\/(en|es)\/?$/.exec(path);
-  return match ? (match[1] as Lang) : null;
+/** Reads an address such as /en/invian. Either part may be missing. */
+export function parsePath(path: string): { lang: Lang | null; slug: string } {
+  const parts = path.split('/').filter(Boolean);
+  const lang = parts[0] === 'en' || parts[0] === 'es' ? parts.shift() as Lang : null;
+  return { lang, slug: parts.join('/') };
+}
+
+/** The address of a page. The cover is the language on its own, such as /en. */
+export function pagePath(lang: Lang, slug: string): string {
+  return slug === 'cover' ? `/${lang}` : `/${lang}/${slug}`;
 }
 
 /** The reader's saved language, or else the closest to the browser's. */

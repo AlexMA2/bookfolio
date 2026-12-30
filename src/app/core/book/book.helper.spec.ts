@@ -2,8 +2,9 @@ import { CONTENT_EN } from '../content/content.en.constant';
 import { CONTENT_ES } from '../content/content.es.constant';
 import {
   buildPages,
-  langFromPath,
   leafDelay,
+  pagePath,
+  parsePath,
   pickLang,
   step,
   toLeaves,
@@ -85,9 +86,17 @@ describe('turnSounds', () => {
   });
 });
 
-describe('langFromPath', () => {
-  it('reads only the language links', () => {
-    expect(['/en', '/es/', '/', '/projects/en'].map(langFromPath)).toEqual(['en', 'es', null, null]);
+describe('page addresses', () => {
+  it('reads the language and the page', () => {
+    expect(parsePath('/en/invian')).toEqual({ lang: 'en', slug: 'invian' });
+    expect(parsePath('/es/')).toEqual({ lang: 'es', slug: '' });
+    expect(parsePath('/invian')).toEqual({ lang: null, slug: 'invian' });
+    expect(parsePath('/')).toEqual({ lang: null, slug: '' });
+  });
+
+  it('writes them back, with the cover as the language alone', () => {
+    expect(pagePath('en', 'invian')).toBe('/en/invian');
+    expect(pagePath('es', 'cover')).toBe('/es');
   });
 });
 
