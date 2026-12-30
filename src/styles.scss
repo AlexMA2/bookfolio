@@ -1,1 +1,57 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@fontsource-variable/alegreya/wght.css';
+@import '@fontsource-variable/alegreya/wght-italic.css';
+@import '@fontsource/indie-flower/latin-400.css';
+
+:root {
+  --burgundy: #901335;
+  --ink: #2a1c1f;
+  --muted: #69575a;
+  --pen: #1d4a94;
+  --gilt: #ecc98d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  background:
+    linear-gradient(rgb(40 16 6 / 0.45), rgb(40 16 6 / 0.45)),
+    url('/desk/desk.webp') left center / cover #6b3d1c;
+  color: var(--ink);
+  font-family: 'Alegreya Variable', Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #4d8fe8;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

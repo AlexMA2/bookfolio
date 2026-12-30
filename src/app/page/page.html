@@ -1,0 +1,155 @@
+@let c = content();
+@let p = page();
+
+<div class="sheet">
+  @switch (p.kind) {
+    @case ('cover') {
+      <button type="button" class="stamp" (click)="goTo.emit(1)">
+        <span class="name">
+          @for (line of c.name; track line) {
+            <span>{{ line }}</span>
+          }
+        </span>
+        <span class="rule"></span>
+        <span class="role">{{ c.title }}</span>
+      </button>
+    }
+    @case ('endpaper') {
+      @if (p.bookplate) {
+        <div class="bookplate">
+          <p class="plate-title">Ex libris</p>
+          <p class="plate-name">{{ c.name.join(' ') }}</p>
+          <p class="hand">{{ c.labels.hint }}</p>
+        </div>
+      }
+    }
+    @case ('title') {
+      <h1>
+        @for (line of c.name; track line) {
+          <span>{{ line }} </span>
+        }
+      </h1>
+      <p class="role">{{ c.title }}</p>
+      <p class="imprint">{{ c.place }}</p>
+    }
+    @case ('contents') {
+      <h2>{{ c.labels.contents }}</h2>
+      <ol class="toc">
+        @for (entry of toc(); track entry.slug) {
+          <li>
+            <a [href]="'#' + entry.slug" (click)="$event.preventDefault(); goTo.emit(entry.page)">
+              <span>{{ entry.label }}</span>
+              <span class="leader"></span>
+              <span class="num">{{ entry.page + 1 }}</span>
+            </a>
+          </li>
+        }
+      </ol>
+    }
+    @case ('profile') {
+      <h2>{{ c.labels.profile }}</h2>
+      <div class="prose">
+        @for (paragraph of c.profile; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+    }
+    @case ('job') {
+      @if (p.opening) {
+        <header class="opening">
+          <p class="chapter">{{ c.labels.chapter }} {{ p.chapter }}</p>
+          <h2>{{ p.job.company }}</h2>
+          <p class="job-role">{{ p.job.role }}</p>
+          <p class="meta">{{ p.job.dates }}<br />{{ p.job.place }}</p>
+        </header>
+      }
+      <ul class="highlights">
+        @for (item of p.highlights; track $index) {
+          <li>
+            <p class="hand">
+              <strong>{{ item.figure }}</strong> {{ item.note }}
+            </p>
+            <p>{{ item.text }}</p>
+          </li>
+        }
+      </ul>
+    }
+    @case ('skills') {
+      @if (p.opening) {
+        <h2>{{ c.labels.skills }}</h2>
+      }
+      @for (group of p.groups; track group.name) {
+        <section class="group">
+          <h3>{{ group.name }}</h3>
+          <ul class="inline">
+            @for (item of group.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+      }
+    }
+    @case ('project') {
+      @if (p.opening) {
+        <h2>{{ c.labels.projects }}</h2>
+      }
+      <article class="project">
+        <h3>{{ p.project.name }}</h3>
+        <p>{{ p.project.text }}</p>
+        <ul class="inline">
+          @for (tool of p.project.tools; track tool) {
+            <li>{{ tool }}</li>
+          }
+        </ul>
+        <a class="visit" [href]="p.project.url" target="_blank" rel="noopener">
+          {{ c.labels.visit }} {{ p.project.name
+          }}<span class="sr-only"> ({{ c.labels.opens }})</span>
+        </a>
+      </article>
+    }
+    @case ('education') {
+      <h2>{{ c.labels.education }}</h2>
+      <ul class="studies">
+        @for (study of c.education; track study.title) {
+          <li>
+            <h3>{{ study.title }}</h3>
+            <p>{{ study.school }}</p>
+            <p class="meta">{{ study.dates }}</p>
+          </li>
+        }
+      </ul>
+    }
+    @case ('contact') {
+      <h2>{{ c.labels.contact }}</h2>
+      <p class="place">{{ c.place }}</p>
+      @if (contactFailed()) {
+        <p role="status">{{ c.labels.contactFailed }}</p>
+      }
+      <dl class="contacts">
+        @for (item of contact(); track item.label) {
+          <div>
+            <dt>{{ item.label }}</dt>
+            <dd>
+              <a [href]="item.url" target="_blank" rel="noopener">{{ item.text }}</a>
+            </dd>
+          </div>
+        }
+      </dl>
+    }
+    @case ('colophon') {
+      <div class="note">
+        <h2>{{ c.labels.colophon }}</h2>
+        @for (line of c.labels.colophonText; track $index) {
+          <p>{{ line }}</p>
+        }
+      </div>
+    }
+    @case ('back-cover') {
+      <button type="button" class="restart" (click)="goTo.emit(0)">{{ c.labels.restart }}</button>
+    }
+  }
+</div>
+
+@if (numbered()) {
+  <p class="folio" aria-hidden="true">{{ number() }}</p>
+}

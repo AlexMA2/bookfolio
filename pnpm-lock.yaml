@@ -26,6 +26,12 @@ importers:
       '@angular/router':
         specifier: ^21.1.0
         version: 21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2))(@angular/platform-browser@21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2)))(rxjs@7.8.2)
+      '@fontsource-variable/alegreya':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/indie-flower':
+        specifier: ^6.0.1
+        version: 6.0.1
       rxjs:
         specifier: ~7.8.0
         version: 7.8.2
@@ -699,6 +705,12 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource-variable/alegreya@6.0.1':
+    resolution: {integrity: sha512-aHOWWDm+XPo3lNZ1bRtYZ9EPyC/cw54ClB2psKkpV3LB10XVw4OlS4IiofSxXz2ptHSBdf7IU3CGGSG1IMXUfA==}
+
+  '@fontsource/indie-flower@6.0.1':
+    resolution: {integrity: sha512-nx3eav6m6++xKXwItZoo8w2Oe4LEfrKMbfBDvqckK/VVNY3x8UF5+ai+8qP4JaN+0F5V4X2DbnfnWiGPOqpD8w==}
 
   '@gar/promise-retry@1.0.3':
     resolution: {integrity: sha512-GmzA9ckNokPypTg10pgpeHNQe7ph+iIKKmhKu3Ob9ANkswreCx7R3cKmY781K8QK3AqVL3xVh9A42JvIAbkkSA==}
@@ -3462,6 +3474,10 @@ snapshots:
     optional: true
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fontsource-variable/alegreya@6.0.1': {}
+
+  '@fontsource/indie-flower@6.0.1': {}
 
   '@gar/promise-retry@1.0.3': {}
 
